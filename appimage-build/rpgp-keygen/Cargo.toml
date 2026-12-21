@@ -1,0 +1,8 @@
+[package]
+name = "rpgp-keygen"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pgp = { version = "0.23", default-features = false, features = ["pqc"] }
+rand = "0.10"

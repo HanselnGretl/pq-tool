@@ -1,0 +1,23 @@
+# Build & packaging outputs
+PLAY/
+pq_gnupg_home/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# AppImage artifacts
+appimage-build/PQTool.AppDir/
+appimage-build/*.AppImage
+appimage-build/*.AppImage.zip
+appimage-build/pq_gnupg_home/
+appimage-build/rpgp-keygen/target/
+
+# Local keys / test files
+*.asc
+*.gpg
+*.pgp
+*.sig
+*.rev
+*.kbx
+*.kbx~
