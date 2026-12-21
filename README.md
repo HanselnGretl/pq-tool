@@ -1,5 +1,8 @@
 # PQ-Tool
 
+<img width="904" height="732" alt="PQ-TOOL" src="https://github.com/user-attachments/assets/414f5d4f-ff06-436d-8660-5603026ff8e2" />
+
+
 A PyQt6 desktop GUI and self-contained AppImage builder for Post-Quantum OpenPGP key management, messaging, and file encryption/signing.
 
 ## Supported Cryptography
@@ -71,3 +74,5 @@ python3 pq_tool.py
 ```
 
 By default, the AppImage stores keys in `~/.config/pqtool/gnupg` (override with `GNUPGHOME=/path/to/home ./PQTool-x86_64.AppImage`).
+
+
