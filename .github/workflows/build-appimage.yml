@@ -1,36 +1,33 @@
 name: Build PQ-Tool AppImage
 
-on:
-  push:
-    branches: [main, master]
-  pull_request:
-  workflow_dispatch:
+    on:
+      workflow_dispatch:
 
-jobs:
-  build-appimage:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    jobs:
+      build-appimage:
+        runs-on: ubuntu-24.04
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
 
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            git build-essential autoconf automake autopoint libtool pkg-config \
-            texinfo bison flex zlib1g-dev libbz2-dev libsqlite3-dev libreadline-dev \
-            libgnutls28-dev python3 python3-pip wget file libfuse2t64
+          - name: Install build dependencies
+            run: |
+              sudo apt-get update
+              sudo apt-get install -y \
+                git build-essential autoconf automake autopoint libtool pkg-config \
+                texinfo bison flex zlib1g-dev libbz2-dev libsqlite3-dev libreadline-dev \
+                libgnutls28-dev python3 python3-pip wget file libfuse2t64
 
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+          - name: Install Rust toolchain
+            uses: dtolnay/rust-toolchain@stable
 
-      - name: Build GnuPG, rPGP tools, and AppImage
-        run: |
-          chmod +x sync_and_build.sh appimage-build/build_appimage.sh
-          ./sync_and_build.sh
+          - name: Build GnuPG, rPGP tools, and AppImage
+            run: |
+              chmod +x sync_and_build.sh appimage-build/build_appimage.sh
+              ./sync_and_build.sh
 
-      - name: Upload AppImage artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PQTool-x86_64.AppImage
-          path: appimage-build/PQTool-*.AppImage
+          - name: Upload AppImage artifact
+            uses: actions/upload-artifact@v4
+            with:
+              name: PQTool-x86_64.AppImage
+              path: appimage-build/PQTool-*.AppImage
